@@ -1,0 +1,19 @@
+{{template "admin::layout" .}}
+
+{{define "admin_content"}}
+<header class="admin-header">
+    <h1>Dashboard</h1>
+</header>
+{{with .Cards}}
+<div class="admin-cards">
+    {{range .}}
+    <a class="admin-card admin-stat" href="{{.URL}}">
+        <span class="admin-stat-label">{{.Label}}</span>
+        <span class="admin-stat-value">{{.Count}}</span>
+    </a>
+    {{end}}
+</div>
+{{else}}
+<p class="admin-empty">There's nothing for you to manage yet.</p>
+{{end}}
+{{end}}

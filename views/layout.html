@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{{.PageTitle}} · {{.Title}}</title>
+    <link rel="stylesheet" href="{{vendorAsset "admin" "admin.css"}}"{{with cspNonce}} nonce="{{.}}"{{end}}>
+</head>
+<body class="admin-body">
+<div class="admin">
+    <aside class="admin-sidebar">
+        <a class="admin-brand" href="{{.HomeURL}}">{{.Title}}</a>
+        <nav class="admin-nav" aria-label="Admin">
+            <a href="{{.HomeURL}}"{{if eq .PageTitle "Dashboard"}} aria-current="page"{{end}}>Dashboard</a>
+            {{range .Navigation}}<a href="{{.URL}}"{{if .Active}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}
+        </nav>
+    </aside>
+    <main class="admin-main">
+        {{with session "admin_status"}}<div class="admin-flash" role="status">{{.}}</div>{{end}}
+        {{block "admin_content" .}}{{end}}
+    </main>
+</div>
+</body>
+</html>

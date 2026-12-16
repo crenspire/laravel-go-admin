@@ -1,0 +1,26 @@
+<div class="admin-field{{if error .Name}} admin-field-invalid{{end}}">
+    {{if eq .Type "checkbox"}}
+    <input type="hidden" name="{{.Name}}" value="0">
+    <label class="admin-check">
+        <input type="checkbox" id="field-{{.Name}}" name="{{.Name}}" value="1"{{if checked .Name 1 .Checked}} checked{{end}}>
+        {{.Label}}
+    </label>
+    {{else}}
+    <label for="field-{{.Name}}">{{.Label}}{{if .Required}} <span class="admin-required" aria-hidden="true">*</span>{{end}}</label>
+    {{if eq .Type "textarea"}}
+    <textarea class="admin-input" id="field-{{.Name}}" name="{{.Name}}" rows="5"{{if .Required}} required{{end}}{{with .Placeholder}} placeholder="{{.}}"{{end}}>{{old .Name .Value}}</textarea>
+    {{else if eq .Type "select"}}
+    {{$name := .Name}}{{$value := .Value}}
+    <select class="admin-input" id="field-{{.Name}}" name="{{.Name}}"{{if .Required}} required{{end}}>
+        <option value="">{{if .Required}}Choose…{{else}}—{{end}}</option>
+        {{range .Options}}<option value="{{.Value}}"{{if selected $name .Value $value}} selected{{end}}>{{.Label}}</option>{{end}}
+    </select>
+    {{else if eq .Type "password"}}
+    <input class="admin-input" type="password" id="field-{{.Name}}" name="{{.Name}}" autocomplete="new-password"{{if .Required}} required{{end}}{{with .Placeholder}} placeholder="{{.}}"{{end}}>
+    {{else}}
+    <input class="admin-input" type="{{.Type}}" id="field-{{.Name}}" name="{{.Name}}" value="{{old .Name .Value}}"{{with .Step}} step="{{.}}"{{end}}{{if .Required}} required{{end}}{{with .Placeholder}} placeholder="{{.}}"{{end}}>
+    {{end}}
+    {{end}}
+    {{with .Help}}<p class="admin-help">{{.}}</p>{{end}}
+    {{with error .Name}}<p class="admin-error">{{.}}</p>{{end}}
+</div>

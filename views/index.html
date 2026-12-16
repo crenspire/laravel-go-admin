@@ -1,0 +1,67 @@
+{{template "admin::layout" .}}
+
+{{define "admin_content"}}
+<header class="admin-header">
+    <h1>{{.Resource.Label}}</h1>
+    {{if .CanCreate}}<a class="admin-button admin-button-primary" href="{{.CreateURL}}">New {{.Resource.SingularLabel}}</a>{{end}}
+</header>
+
+{{if or .Searchable .Filters}}
+<form class="admin-toolbar" method="GET" action="{{.Resource.IndexURL}}" role="search">
+    {{if .Searchable}}
+    <input class="admin-input admin-search" type="search" name="search" value="{{.Search}}" placeholder="Search {{.Resource.Label}}" aria-label="Search {{.Resource.Label}}">
+    {{end}}
+    {{range .Filters}}
+    <label class="admin-filter">
+        <span>{{.Label}}</span>
+        <select class="admin-input" name="{{.Param}}">
+            <option value="">All</option>
+            {{range .Options}}<option value="{{.Value}}"{{if .Selected}} selected{{end}}>{{.Label}}</option>{{end}}
+        </select>
+    </label>
+    {{end}}
+    {{with .Sort}}<input type="hidden" name="sort" value="{{.}}">{{end}}
+    {{with .Direction}}<input type="hidden" name="direction" value="{{.}}">{{end}}
+    <button class="admin-button" type="submit">Apply</button>
+    <a class="admin-link" href="{{.ResetURL}}">Reset</a>
+</form>
+{{end}}
+
+<div class="admin-card admin-table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                {{range .Headers}}
+                <th scope="col"{{if .Sorted}} aria-sort="{{if .Descending}}descending{{else}}ascending{{end}}"{{end}}>
+                    {{if .Sortable}}<a href="{{.SortURL}}">{{.Label}}{{if .Sorted}}<span aria-hidden="true">{{if .Descending}} ↓{{else}} ↑{{end}}</span>{{end}}</a>{{else}}{{.Label}}{{end}}
+                </th>
+                {{end}}
+                <th scope="col" class="admin-actions"><span class="admin-sr">Actions</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Rows}}
+            <tr>
+                {{range .Cells}}<td>{{.}}</td>{{end}}
+                <td class="admin-actions">
+                    {{if .CanUpdate}}<a href="{{.EditURL}}">Edit</a>{{end}}
+                    {{if .CanDelete}}<a class="admin-danger" href="{{.DeleteURL}}">Delete</a>{{end}}
+                </td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+    {{if not .Rows}}<p class="admin-empty">No records found.</p>{{end}}
+</div>
+
+{{if .Total}}
+<footer class="admin-pagination">
+    <p>Showing {{.From}} to {{.To}} of {{.Total}}</p>
+    {{if .Paginated}}
+    <nav aria-label="Pagination">
+        {{range .Links}}{{if .Active}}<span class="admin-page" aria-current="page">{{.Label}}</span>{{else if .URL}}<a class="admin-page" href="{{.URL}}">{{.Label}}</a>{{else}}<span class="admin-page admin-disabled">{{.Label}}</span>{{end}}{{end}}
+    </nav>
+    {{end}}
+</footer>
+{{end}}
+{{end}}

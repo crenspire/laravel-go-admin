@@ -1,0 +1,17 @@
+{{template "admin::layout" .}}
+
+{{define "admin_content"}}
+<header class="admin-header">
+    <h1>Delete {{.Resource.SingularLabel}}</h1>
+</header>
+
+<div class="admin-card admin-confirm">
+    <p>Are you sure you want to delete <strong>{{.RecordTitle}}</strong>? This can't be undone.</p>
+    <form method="POST" action="{{.Action}}">
+        {{methodField "DELETE"}}
+        {{csrfField}}
+        <button class="admin-button admin-button-danger" type="submit">Delete</button>
+        <a class="admin-link" href="{{.CancelURL}}">Cancel</a>
+    </form>
+</div>
+{{end}}

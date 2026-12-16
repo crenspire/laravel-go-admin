@@ -1,0 +1,21 @@
+{{template "admin::layout" .}}
+
+{{define "admin_content"}}
+<header class="admin-header">
+    <h1>{{.PageTitle}}</h1>
+</header>
+
+<form class="admin-card admin-form" method="POST" action="{{.Action}}">
+    {{if ne .Method "POST"}}{{methodField .Method}}{{end}}
+    {{csrfField}}
+
+    {{with errors}}<div class="admin-alert" role="alert">Please fix the errors below.</div>{{end}}
+
+    {{range .Fields}}{{template "admin::field" .}}{{end}}
+
+    <div class="admin-form-actions">
+        <button class="admin-button admin-button-primary" type="submit">{{if .Creating}}Create{{else}}Save{{end}}</button>
+        <a class="admin-link" href="{{.CancelURL}}">Cancel</a>
+    </div>
+</form>
+{{end}}
